@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ed3d40">
+  <meta name="description" content="Mapa personal de placas de La Ronda en Guadalajara. Restauración no oficial.">
+  <title>Mapa de placas de La Ronda</title>
+  <link rel="icon" href="./favicon.svg">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <main id="app">
+    <section id="panel" aria-label="Mis placas">
+      <header>
+        <h1>Mis placas de La Ronda</h1>
+        <button type="button" id="cargar" class="principal">Cargar fotos</button>
+        <!-- Sin "accept" a propósito: con image/* Android abre un selector que borra la ubicación. -->
+        <input type="file" id="archivos" multiple hidden>
+        <input type="file" id="respaldo" accept=".geojson,.json,application/geo+json,application/json" hidden>
+      </header>
+      <div id="progreso" hidden>
+        <label for="barra" id="progreso-texto"></label>
+        <progress id="barra" max="1" value="0"></progress>
+      </div>
+      <p id="aviso" role="status" hidden></p>
+      <div id="filtros" hidden>
+        <label>Día <select id="dia"></select></label>
+        <label class="casilla"><input type="checkbox" id="trazo"> Dibujar recorrido</label>
+        <button type="button" id="ajustar">Ver todas en el mapa</button>
+      </div>
+      <div id="contenido"></div>
+      <footer>
+        <div class="acciones">
+          <button type="button" id="exportar">Exportar GeoJSON</button>
+          <button type="button" id="importar">Importar GeoJSON</button>
+          <button type="button" id="borrar-todo">Borrar todo</button>
+        </div>
+        <p>Tus fotos se quedan en este navegador. Proyecto personal, no oficial, inspirado en La Ronda: Pasea por tu ciudad, de Mónica del Arenal y Albertina Proyectos Culturales.</p>
+      </footer>
+    </section>
+    <section id="zona-mapa" aria-label="Mapa">
+      <div id="mapa"></div>
+      <div id="colocar" role="status" hidden>
+        <span id="colocar-texto"></span>
+        <button type="button" id="colocar-listo">Listo</button>
+      </div>
+    </section>
+  </main>
+  <div id="soltar" hidden>Suelta tus fotos aquí</div>
+  <dialog id="confirmar">
+    <p id="confirmar-texto"></p>
+    <form method="dialog">
+      <button value="no" autofocus>Cancelar</button>
+      <button value="si" id="confirmar-si" class="principal"></button>
+    </form>
+  </dialog>
+</body>
+</html>

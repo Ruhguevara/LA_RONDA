@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# La Ronda
+node_modules/
+data/seed/
+capturas/
